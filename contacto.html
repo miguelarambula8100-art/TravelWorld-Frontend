@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contacto - TravelWorld</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg fixed-top custom-navbar">
+  <div class="container">
+    <a class="navbar-brand" href="index.html"><i class="bi bi-globe2"></i> TravelWorld</a>
+    <button class="navbar-toggler bg-light" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">☰</button>
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item"><a class="nav-link" href="index.html">Inicio</a></li>
+        <li class="nav-item"><a class="nav-link" href="index.html#tours">Tours</a></li>
+        <li class="nav-item"><a class="nav-link" href="paises.html">Países</a></li>
+        <li class="nav-item"><a class="nav-link" href="nosotros.html">Nosotros</a></li>
+        <li class="nav-item"><a class="nav-link active" href="contacto.html">Contacto</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO CONTACTO -->
+<header class="contacto-hero d-flex align-items-center justify-content-center text-center">
+  <div>
+    <h1>Contáctanos</h1>
+    <p>Estamos aquí para ayudarte a planear tu aventura perfecta</p>
+  </div>
+</header>
+
+<!-- SECCIÓN PRINCIPAL -->
+<section class="container py-5">
+  <div class="row g-5">
+
+    <!-- Info de contacto -->
+    <div class="col-md-5">
+      <h2 class="mb-4">Información de Contacto</h2>
+
+      <div class="contact-info-item">
+        <i class="bi bi-geo-alt-fill contact-icon"></i>
+        <div>
+          <strong>Dirección</strong>
+          <p>Calle 60 #450, Centro Histórico<br>Mérida, Yucatán, México</p>
+        </div>
+      </div>
+
+      <div class="contact-info-item">
+        <i class="bi bi-telephone-fill contact-icon"></i>
+        <div>
+          <strong>Teléfono</strong>
+          <p>+52 999 123 4567</p>
+        </div>
+      </div>
+
+      <div class="contact-info-item">
+        <i class="bi bi-envelope-fill contact-icon"></i>
+        <div>
+          <strong>Email</strong>
+          <p>info@travelworld.mx</p>
+        </div>
+      </div>
+
+      <div class="contact-info-item">
+        <i class="bi bi-clock-fill contact-icon"></i>
+        <div>
+          <strong>Horario de atención</strong>
+          <p>Lunes a Viernes: 9:00 - 18:00<br>Sábado: 10:00 - 14:00</p>
+        </div>
+      </div>
+
+      <div class="social-icons mt-4">
+        <a href="#" title="Facebook"><i class="bi bi-facebook"></i></a>
+        <a href="#" title="Instagram"><i class="bi bi-instagram"></i></a>
+        <a href="#" title="Twitter/X"><i class="bi bi-twitter-x"></i></a>
+        <a href="#" title="WhatsApp"><i class="bi bi-whatsapp"></i></a>
+      </div>
+    </div>
+
+    <!-- Formulario de reserva -->
+    <div class="col-md-7">
+      <div class="contact-form-card">
+        <h2 class="mb-1">Haz tu Reserva</h2>
+        <p class="text-muted mb-4">Completa el formulario y nos pondremos en contacto contigo a la brevedad.</p>
+
+        <!-- Alerta de éxito -->
+        <div id="alerta-exito" class="alert alert-success d-none" role="alert">
+          <i class="bi bi-check-circle-fill"></i>
+          <strong>¡Reserva enviada con éxito!</strong> Te contactaremos pronto para confirmar los detalles.
+        </div>
+
+        <!-- Alerta de error -->
+        <div id="alerta-error" class="alert alert-danger d-none" role="alert">
+          <i class="bi bi-exclamation-triangle-fill"></i>
+          <span id="error-msg">Ocurrió un error. Intenta de nuevo.</span>
+        </div>
+
+        <!-- FORMULARIO -->
+        <div id="formulario-reserva">
+
+          <div class="mb-3">
+            <label class="form-label">Nombre completo <span class="text-danger">*</span></label>
+            <input type="text" id="nombre" class="form-control" placeholder="Ej: Ana García López">
+          </div>
+
+          <div class="row g-3">
+            <div class="col-md-6 mb-3">
+              <label class="form-label">Email <span class="text-danger">*</span></label>
+              <input type="email" id="email" class="form-control" placeholder="tu@email.com">
+            </div>
+            <div class="col-md-6 mb-3">
+              <label class="form-label">Teléfono <span class="text-danger">*</span></label>
+              <input type="tel" id="telefono" class="form-control" placeholder="+52 999 000 0000">
+            </div>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label">Tour de interés <span class="text-danger">*</span></label>
+            <select id="tour-select" class="form-select">
+              <option value="">-- Cargando tours disponibles... --</option>
+            </select>
+            <small class="text-muted" id="tours-nota"></small>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label">Número de pasajeros <span class="text-danger">*</span></label>
+            <input type="number" id="pasajeros" class="form-control" min="1" max="20" value="1">
+          </div>
+
+          <div class="mb-4">
+            <label class="form-label">Notas adicionales</label>
+            <textarea id="notas" class="form-control" rows="3" placeholder="Peticiones especiales, alergias, preferencias..."></textarea>
+          </div>
+
+          <button id="btn-reservar" class="btn btn-dark btn-lg w-100">
+            <span id="btn-texto"><i class="bi bi-send"></i> Enviar reserva</span>
+            <span id="btn-spinner" class="d-none">
+              <span class="spinner-border spinner-border-sm me-2"></span>Enviando...
+            </span>
+          </button>
+
+          <p class="text-muted text-center mt-3 small">
+            <i class="bi bi-shield-lock"></i> Tus datos están seguros y no serán compartidos con terceros.
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MAPA (embed decorativo) -->
+<section class="container-fluid px-0 mb-0">
+  <div class="map-placeholder d-flex align-items-center justify-content-center">
+    <div class="text-center text-muted">
+      <i class="bi bi-map" style="font-size:3rem;"></i>
+      <p class="mt-2">Mérida, Yucatán · Calle 60 #450</p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer py-5">
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-md-4">
+        <h5 class="text-gold"><i class="bi bi-globe2"></i> TravelWorld</h5>
+        <p>Creamos experiencias de viaje únicas e inolvidables desde 2015.</p>
+      </div>
+      <div class="col-md-4">
+        <h5>Navegación</h5>
+        <ul class="list-unstyled footer-links">
+          <li><a href="index.html">Inicio</a></li>
+          <li><a href="paises.html">Países</a></li>
+          <li><a href="nosotros.html">Nosotros</a></li>
+          <li><a href="contacto.html">Contacto</a></li>
+        </ul>
+      </div>
+      <div class="col-md-4">
+        <h5>Contacto</h5>
+        <p><i class="bi bi-envelope"></i> info@travelworld.mx</p>
+        <p><i class="bi bi-telephone"></i> +52 999 123 4567</p>
+        <p><i class="bi bi-geo-alt"></i> Mérida, Yucatán, México</p>
+      </div>
+    </div>
+    <hr class="footer-hr">
+    <p class="text-center mb-0">© 2026 TravelWorld · Todos los derechos reservados</p>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="js/api.js"></script>
+<script src="js/contacto.js"></script>
+
+</body>
+</html>

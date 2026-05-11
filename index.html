@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TravelWorld</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<!-- ============================
+     NAVBAR
+============================= -->
+<nav class="navbar navbar-expand-lg fixed-top custom-navbar">
+  <div class="container">
+    <a class="navbar-brand" href="index.html">
+      <i class="bi bi-globe2"></i> TravelWorld
+    </a>
+    <button class="navbar-toggler bg-light" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      ☰
+    </button>
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item"><a class="nav-link active" href="index.html">Inicio</a></li>
+        <li class="nav-item"><a class="nav-link" href="#tours">Tours</a></li>
+        <li class="nav-item"><a class="nav-link" href="paises.html">Países</a></li>
+        <li class="nav-item"><a class="nav-link" href="nosotros.html">Nosotros</a></li>
+        <li class="nav-item"><a class="nav-link" href="contacto.html">Contacto</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- ============================
+     HERO CAROUSEL
+============================= -->
+<header>
+  <div id="carouselViajes" class="carousel slide carousel-fade" data-bs-ride="carousel">
+    <div class="carousel-inner">
+
+      <div class="carousel-item active">
+        <img src="img/francia.jpg" class="d-block w-100 hero-img" alt="Francia">
+        <div class="carousel-caption custom-caption">
+          <h1>Descubre el Mundo</h1>
+          <p>Viajes exclusivos diseñados para ti</p>
+          <a href="#tours" class="btn btn-gold mt-3">Ver Tours</a>
+        </div>
+      </div>
+
+      <div class="carousel-item">
+        <img src="img/japon.jpg" class="d-block w-100 hero-img" alt="Japón">
+        <div class="carousel-caption custom-caption">
+          <h1>Aventura en Japón</h1>
+          <p>Cultura, templos y tecnología</p>
+          <a href="paises.html" class="btn btn-gold mt-3">Explorar</a>
+        </div>
+      </div>
+
+      <div class="carousel-item">
+        <img src="img/mexico.jpg" class="d-block w-100 hero-img" alt="México">
+        <div class="carousel-caption custom-caption">
+          <h1>Explora México</h1>
+          <p>Playas, historia y sabores únicos</p>
+          <a href="paises.html" class="btn btn-gold mt-3">Explorar</a>
+        </div>
+      </div>
+
+      <div class="carousel-item">
+        <img src="img/grecia.jpg" class="d-block w-100 hero-img" alt="Grecia">
+        <div class="carousel-caption custom-caption">
+          <h1>La Magia de Grecia</h1>
+          <p>Islas, historia y gastronomía mediterránea</p>
+          <a href="paises.html" class="btn btn-gold mt-3">Explorar</a>
+        </div>
+      </div>
+
+    </div>
+    <!-- Controles del carousel -->
+    <button class="carousel-control-prev" type="button" data-bs-target="#carouselViajes" data-bs-slide="prev">
+      <span class="carousel-control-prev-icon"></span>
+    </button>
+    <button class="carousel-control-next" type="button" data-bs-target="#carouselViajes" data-bs-slide="next">
+      <span class="carousel-control-next-icon"></span>
+    </button>
+  </div>
+</header>
+
+<!-- ============================
+     STATS / NÚMEROS
+============================= -->
+<section class="stats-section py-5">
+  <div class="container">
+    <div class="row text-center g-4">
+      <div class="col-md-3 col-6">
+        <div class="stat-item">
+          <h2 class="stat-number">+500</h2>
+          <p>Tours realizados</p>
+        </div>
+      </div>
+      <div class="col-md-3 col-6">
+        <div class="stat-item">
+          <h2 class="stat-number">40+</h2>
+          <p>Países disponibles</p>
+        </div>
+      </div>
+      <div class="col-md-3 col-6">
+        <div class="stat-item">
+          <h2 class="stat-number">+3000</h2>
+          <p>Clientes felices</p>
+        </div>
+      </div>
+      <div class="col-md-3 col-6">
+        <div class="stat-item">
+          <h2 class="stat-number">10</h2>
+          <p>Años de experiencia</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================
+     SECCIÓN TOURS (desde API)
+============================= -->
+<section id="tours" class="container py-5">
+  <div class="text-center mb-5 section-title">
+    <h2>Próximos Tours</h2>
+    <p>Experiencias únicas alrededor del mundo</p>
+  </div>
+
+  <!-- Spinner de carga -->
+  <div id="tours-loading" class="text-center py-4">
+    <div class="spinner-border text-dark" role="status"></div>
+    <p class="mt-2">Cargando tours...</p>
+  </div>
+
+  <!-- Mensaje de error -->
+  <div id="tours-error" class="alert alert-warning d-none text-center">
+    <i class="bi bi-exclamation-triangle"></i>
+    No se pudieron cargar los tours. Asegúrate de que el backend esté corriendo.
+  </div>
+
+  <!-- Grid de tours (se llena con jQuery AJAX) -->
+  <div class="row g-4" id="tours-grid"></div>
+
+  <div class="text-center mt-5">
+    <a href="paises.html" class="btn btn-outline-dark btn-lg">Ver todos los destinos</a>
+  </div>
+</section>
+
+<!-- ============================
+     GALERÍA DE PROMOCIONES
+============================= -->
+<section class="promo-section py-5">
+  <div class="container">
+    <div class="text-center mb-5 section-title">
+      <h2>Promociones Especiales</h2>
+      <p>Ofertas exclusivas por tiempo limitado</p>
+    </div>
+    <div class="row g-3">
+      <div class="col-md-6">
+        <div class="promo-card promo-grande">
+          <img src="img/italia.jpg" alt="Italia">
+          <div class="promo-overlay">
+            <span class="promo-badge">20% OFF</span>
+            <h3>Tour por Italia</h3>
+            <p>Roma, Venecia y Florencia · 14 días</p>
+            <a href="contacto.html" class="btn btn-gold">Reservar ahora</a>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6">
+        <div class="row g-3 h-100">
+          <div class="col-12">
+            <div class="promo-card promo-chica">
+              <img src="img/tailandia.jpg" alt="Tailandia">
+              <div class="promo-overlay">
+                <span class="promo-badge">15% OFF</span>
+                <h3>Tailandia Express</h3>
+                <p>Bangkok y Chiang Mai · 10 días</p>
+                <a href="contacto.html" class="btn btn-gold btn-sm">Reservar</a>
+              </div>
+            </div>
+          </div>
+          <div class="col-12">
+            <div class="promo-card promo-chica">
+              <img src="img/peru.jpg" alt="Perú">
+              <div class="promo-overlay">
+                <span class="promo-badge">25% OFF</span>
+                <h3>Perú Mágico</h3>
+                <p>Machu Picchu y Cusco · 8 días</p>
+                <a href="contacto.html" class="btn btn-gold btn-sm">Reservar</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================
+     POR QUÉ ELEGIRNOS
+============================= -->
+<section class="why-section py-5">
+  <div class="container">
+    <div class="text-center mb-5 section-title">
+      <h2>¿Por qué elegirnos?</h2>
+      <p>Más de 10 años creando experiencias inolvidables</p>
+    </div>
+    <div class="row g-4 text-center">
+      <div class="col-md-3 col-6">
+        <div class="why-item animate-card">
+          <i class="bi bi-shield-check why-icon"></i>
+          <h5>Viajes Seguros</h5>
+          <p>Todos nuestros destinos cuentan con soporte 24/7</p>
+        </div>
+      </div>
+      <div class="col-md-3 col-6">
+        <div class="why-item animate-card">
+          <i class="bi bi-wallet2 why-icon"></i>
+          <h5>Mejor Precio</h5>
+          <p>Garantizamos el mejor precio del mercado</p>
+        </div>
+      </div>
+      <div class="col-md-3 col-6">
+        <div class="why-item animate-card">
+          <i class="bi bi-headset why-icon"></i>
+          <h5>Soporte 24/7</h5>
+          <p>Atención personalizada antes, durante y después</p>
+        </div>
+      </div>
+      <div class="col-md-3 col-6">
+        <div class="why-item animate-card">
+          <i class="bi bi-star why-icon"></i>
+          <h5>Experiencia Premium</h5>
+          <p>Hoteles y servicios de primera clase</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================
+     TESTIMONIOS
+============================= -->
+<section class="testimonios-section py-5">
+  <div class="container">
+    <div class="text-center mb-5 section-title">
+      <h2>Lo que dicen nuestros viajeros</h2>
+    </div>
+    <div class="row g-4">
+      <div class="col-md-4">
+        <div class="testimonio-card animate-card">
+          <p>"El tour a Japón fue la experiencia de mi vida. Todo perfectamente organizado, sin estrés."</p>
+          <div class="testimonio-autor">
+            <strong>Ana García</strong>
+            <span>Ciudad de México</span>
+          </div>
+          <div class="stars">★★★★★</div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="testimonio-card animate-card">
+          <p>"Increíble viaje a Grecia. Las islas son un paraíso. Definitivamente volveré a reservar con TravelWorld."</p>
+          <div class="testimonio-autor">
+            <strong>Carlos Mendez</strong>
+            <span>Monterrey</span>
+          </div>
+          <div class="stars">★★★★★</div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="testimonio-card animate-card">
+          <p>"El precio fue justo y la atención excelente. Machu Picchu nos dejó sin palabras. ¡100% recomendado!"</p>
+          <div class="testimonio-autor">
+            <strong>Sofía Torres</strong>
+            <span>Guadalajara</span>
+          </div>
+          <div class="stars">★★★★★</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================
+     BANNER CTA
+============================= -->
+<section class="cta-section text-center py-5">
+  <div class="container">
+    <h2>¿Listo para tu próxima aventura?</h2>
+    <p class="lead">Contáctanos y te ayudamos a planear el viaje de tus sueños</p>
+    <a href="contacto.html" class="btn btn-gold btn-lg mt-3">Contáctanos ahora</a>
+  </div>
+</section>
+
+<!-- ============================
+     FOOTER
+============================= -->
+<footer class="footer py-5">
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-md-4">
+        <h5 class="text-gold"><i class="bi bi-globe2"></i> TravelWorld</h5>
+        <p>Creamos experiencias de viaje únicas e inolvidables desde 2015.</p>
+      </div>
+      <div class="col-md-4">
+        <h5>Navegación</h5>
+        <ul class="list-unstyled footer-links">
+          <li><a href="index.html">Inicio</a></li>
+          <li><a href="#tours">Tours</a></li>
+          <li><a href="paises.html">Países</a></li>
+          <li><a href="nosotros.html">Nosotros</a></li>
+          <li><a href="contacto.html">Contacto</a></li>
+        </ul>
+      </div>
+      <div class="col-md-4">
+        <h5>Contacto</h5>
+        <p><i class="bi bi-envelope"></i> info@travelworld.mx</p>
+        <p><i class="bi bi-telephone"></i> +52 999 123 4567</p>
+        <p><i class="bi bi-geo-alt"></i> Mérida, Yucatán, México</p>
+        <div class="social-icons mt-3">
+          <a href="#"><i class="bi bi-facebook"></i></a>
+          <a href="#"><i class="bi bi-instagram"></i></a>
+          <a href="#"><i class="bi bi-twitter-x"></i></a>
+        </div>
+      </div>
+    </div>
+    <hr class="footer-hr">
+    <p class="text-center mb-0">© 2026 TravelWorld · Todos los derechos reservados</p>
+  </div>
+</footer>
+
+<!-- Scripts -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="js/api.js"></script>
+<script src="js/index.js"></script>
+
+</body>
+</html>

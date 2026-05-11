@@ -1,0 +1,513 @@
+/* ====================================
+   TRAVELWORLD - ESTILOS GLOBALES
+==================================== */
+
+/* FUENTE Y BASE */
+body {
+  font-family: 'Segoe UI', sans-serif;
+  background-color: #f4f1ea;
+  color: #333;
+}
+
+/* ====================================
+   NAVBAR
+==================================== */
+.custom-navbar {
+  background: rgba(0, 0, 0, 0.88);
+  padding: 14px 0;
+  backdrop-filter: blur(8px);
+}
+
+.custom-navbar .navbar-brand {
+  color: #d4af37;
+  font-weight: bold;
+  font-size: 1.4rem;
+}
+
+.custom-navbar .nav-link {
+  color: white;
+  margin-left: 18px;
+  transition: color 0.3s;
+}
+
+.custom-navbar .nav-link:hover,
+.custom-navbar .nav-link.active {
+  color: #d4af37;
+}
+
+/* ====================================
+   HERO / CAROUSEL
+==================================== */
+.hero-img {
+  height: 100vh;
+  object-fit: cover;
+  filter: brightness(55%);
+}
+
+.custom-caption {
+  bottom: 28%;
+  animation: fadeUp 1.5s ease;
+}
+
+.custom-caption h1 {
+  font-size: 3rem;
+  font-weight: bold;
+  text-shadow: 2px 2px 8px rgba(0,0,0,0.5);
+}
+
+.custom-caption p {
+  font-size: 1.2rem;
+}
+
+/* Botón dorado */
+.btn-gold {
+  background-color: #d4af37;
+  color: #000;
+  font-weight: 600;
+  border: none;
+  transition: background 0.3s, transform 0.2s;
+}
+.btn-gold:hover {
+  background-color: #b8960c;
+  color: #fff;
+  transform: translateY(-2px);
+}
+
+/* ====================================
+   STATS
+==================================== */
+.stats-section {
+  background: #111;
+  color: white;
+}
+
+.stat-number {
+  font-size: 2.5rem;
+  font-weight: bold;
+  color: #d4af37;
+}
+
+.stat-item p {
+  color: #aaa;
+  margin: 0;
+}
+
+/* ====================================
+   SECCIÓN TÍTULOS
+==================================== */
+.section-title h2 {
+  font-size: 2.2rem;
+  font-weight: bold;
+  margin-bottom: 8px;
+}
+
+.section-title p {
+  color: #777;
+  font-size: 1.05rem;
+}
+
+/* ====================================
+   CARDS DE TOURS
+==================================== */
+.tour-card {
+  border: none;
+  border-radius: 15px;
+  overflow: hidden;
+  transition: transform 0.4s, box-shadow 0.4s;
+  opacity: 0;
+  transform: translateY(40px);
+}
+
+.tour-card img {
+  height: 210px;
+  object-fit: cover;
+}
+
+.tour-card:hover {
+  transform: translateY(-8px) scale(1.02);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.18);
+}
+
+.animate-card.show {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.badge-precio {
+  background-color: #d4af37;
+  color: #000;
+  font-weight: bold;
+  font-size: 0.95rem;
+  padding: 5px 10px;
+  border-radius: 20px;
+}
+
+.badge-cupos {
+  font-size: 0.8rem;
+}
+
+/* ====================================
+   GALERÍA DE PROMOCIONES
+==================================== */
+.promo-section {
+  background: #f9f6f0;
+}
+
+.promo-card {
+  position: relative;
+  border-radius: 15px;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.promo-grande {
+  height: 420px;
+}
+
+.promo-chica {
+  height: 195px;
+}
+
+.promo-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.promo-card:hover img {
+  transform: scale(1.07);
+}
+
+.promo-overlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 20px;
+  background: linear-gradient(transparent, rgba(0,0,0,0.8));
+  color: white;
+}
+
+.promo-overlay h3 {
+  font-weight: bold;
+  margin-bottom: 4px;
+}
+
+.promo-overlay p {
+  font-size: 0.9rem;
+  margin-bottom: 10px;
+  color: #ddd;
+}
+
+.promo-badge {
+  background: #d4af37;
+  color: #000;
+  font-weight: bold;
+  font-size: 0.8rem;
+  padding: 4px 10px;
+  border-radius: 20px;
+  display: inline-block;
+  margin-bottom: 8px;
+}
+
+/* ====================================
+   POR QUÉ ELEGIRNOS
+==================================== */
+.why-section {
+  background: #fff;
+}
+
+.why-item {
+  padding: 30px 20px;
+  border-radius: 15px;
+  transition: box-shadow 0.3s;
+}
+
+.why-item:hover {
+  box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+}
+
+.why-icon {
+  font-size: 2.5rem;
+  color: #d4af37;
+  display: block;
+  margin-bottom: 15px;
+}
+
+/* ====================================
+   TESTIMONIOS
+==================================== */
+.testimonios-section {
+  background: #f4f1ea;
+}
+
+.testimonio-card {
+  background: white;
+  border-radius: 15px;
+  padding: 25px;
+  box-shadow: 0 5px 20px rgba(0,0,0,0.07);
+}
+
+.testimonio-card p {
+  font-style: italic;
+  color: #555;
+  margin-bottom: 15px;
+}
+
+.testimonio-autor {
+  display: flex;
+  flex-direction: column;
+}
+
+.testimonio-autor strong {
+  font-weight: 600;
+}
+
+.testimonio-autor span {
+  font-size: 0.85rem;
+  color: #999;
+}
+
+.stars {
+  color: #d4af37;
+  font-size: 1.1rem;
+  margin-top: 10px;
+}
+
+/* ====================================
+   CTA BANNER
+==================================== */
+.cta-section {
+  background: #111;
+  color: white;
+}
+
+.cta-section h2 {
+  font-size: 2rem;
+  font-weight: bold;
+}
+
+/* ====================================
+   FOOTER
+==================================== */
+.footer {
+  background: #0d0d0d;
+  color: #ccc;
+}
+
+.footer h5 {
+  color: white;
+  margin-bottom: 15px;
+}
+
+.text-gold {
+  color: #d4af37 !important;
+}
+
+.footer-links li {
+  margin-bottom: 8px;
+}
+
+.footer-links a {
+  color: #aaa;
+  text-decoration: none;
+  transition: color 0.3s;
+}
+
+.footer-links a:hover {
+  color: #d4af37;
+}
+
+.footer-hr {
+  border-color: #333;
+  margin: 30px 0 20px;
+}
+
+.social-icons a {
+  color: #aaa;
+  font-size: 1.4rem;
+  margin-right: 14px;
+  transition: color 0.3s;
+}
+
+.social-icons a:hover {
+  color: #d4af37;
+}
+
+/* ====================================
+   HERO PÁGINAS INTERIORES
+==================================== */
+.paises-hero,
+.nosotros-hero,
+.contacto-hero {
+  height: 55vh;
+  padding-top: 70px;
+  background-size: cover;
+  background-position: center;
+  color: white;
+  position: relative;
+}
+
+.paises-hero {
+  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+}
+
+.nosotros-hero {
+  background: linear-gradient(135deg, #2d1b00 0%, #5c3d11 50%, #8b6914 100%);
+}
+
+.contacto-hero {
+  background: linear-gradient(135deg, #0a2a1a 0%, #1a5c35 50%, #2d8a52 100%);
+}
+
+.paises-hero h1,
+.nosotros-hero h1,
+.contacto-hero h1 {
+  font-size: 2.8rem;
+  font-weight: bold;
+}
+
+.paises-hero p,
+.nosotros-hero p,
+.contacto-hero p {
+  font-size: 1.1rem;
+  color: #ddd;
+}
+
+/* ====================================
+   FILTROS PAÍSES
+==================================== */
+.filter-btn {
+  border-radius: 25px;
+  padding: 8px 22px;
+}
+
+/* ====================================
+   NOSOTROS - VALORES
+==================================== */
+.valores-section {
+  background: #fff;
+}
+
+.valor-card {
+  padding: 35px 25px;
+  border-radius: 15px;
+  background: #f9f6f0;
+  transition: box-shadow 0.3s;
+}
+
+.valor-card:hover {
+  box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+}
+
+.valor-icon {
+  font-size: 2.5rem;
+  color: #d4af37;
+  display: block;
+  margin-bottom: 15px;
+}
+
+/* EQUIPO */
+.team-card {
+  padding: 25px 15px;
+  border-radius: 15px;
+  background: white;
+  box-shadow: 0 5px 20px rgba(0,0,0,0.07);
+}
+
+.team-avatar i {
+  font-size: 4rem;
+  color: #d4af37;
+}
+
+.team-card h5 {
+  margin-top: 10px;
+  font-weight: 600;
+}
+
+.team-card p {
+  color: #888;
+  font-size: 0.9rem;
+}
+
+/* ====================================
+   CONTACTO
+==================================== */
+.contact-form-card {
+  background: white;
+  padding: 40px;
+  border-radius: 20px;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+}
+
+.contact-info-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 15px;
+  margin-bottom: 25px;
+}
+
+.contact-icon {
+  font-size: 1.5rem;
+  color: #d4af37;
+  margin-top: 3px;
+  flex-shrink: 0;
+}
+
+.contact-info-item strong {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 3px;
+}
+
+.contact-info-item p {
+  color: #666;
+  margin: 0;
+  line-height: 1.5;
+}
+
+.map-placeholder {
+  height: 200px;
+  background: #e8e4dc;
+  border-top: 1px solid #ddd;
+}
+
+/* ====================================
+   ANIMACIONES
+==================================== */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(40px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ====================================
+   RESPONSIVE
+==================================== */
+@media (max-width: 768px) {
+  .hero-img {
+    height: 70vh;
+  }
+  .custom-caption h1 {
+    font-size: 1.8rem;
+  }
+  .custom-caption p {
+    font-size: 1rem;
+  }
+  .promo-grande {
+    height: 280px;
+  }
+  .promo-chica {
+    height: 160px;
+  }
+  .contact-form-card {
+    padding: 25px 18px;
+  }
+}
+
+@media (max-width: 480px) {
+  .stat-number {
+    font-size: 1.8rem;
+  }
+}
